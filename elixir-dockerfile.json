@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the Elixir version in Dockerfiles",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["ARG ELIXIR_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "elixir",
+      "datasourceTemplate": "hexpm-bob"
+    },
+    {
+      "customType": "regex",
+      "description": "Update the Erlang/OTP version in Dockerfiles",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["ARG OTP_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "erlang",
+      "packageNameTemplate": "erlang/otp",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^OTP-(?<version>\\S+)",
+      "versioningTemplate": "regex:^(?<major>\\d+?)\\.(?<minor>\\d+?)(\\.(?<patch>\\d+))?$"
+    },
+    {
+      "customType": "regex",
+      "description": "Update the Debian version in Dockerfiles",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["ARG DEBIAN_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "debian",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "regex:^(?<compatibility>[a-z]+)-(?<major>\\d{8})-slim$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Update the Elixir runtime in .tool-versions and the Dockerfile together, because the hexpm/elixir image tag combines all three versions",
+      "matchFileNames": [".tool-versions", "Dockerfile"],
+      "matchDepNames": ["elixir", "erlang", "debian"],
+      "groupName": "Elixir runtime"
+    }
+  ]
+}

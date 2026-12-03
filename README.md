@@ -44,6 +44,24 @@ in production (e.g. Postgres, RabbitMQ, Redis).
 }
 ```
 
+### Update the Elixir runtime in the Dockerfile
+
+Extend `elixir-dockerfile` to update the `ELIXIR_VERSION`, `OTP_VERSION` and
+`DEBIAN_VERSION` build arguments of the `Dockerfile` together with Elixir and
+Erlang in `.tool-versions`. `DEBIAN_VERSION` must be a dated slim tag, such as
+`trixie-20261123-slim`. If you set `enabledManagers`, include `asdf` and
+`custom.regex`.
+
+```json
+{
+  "extends": [
+    "github>scoville/renovate-presets:base",
+    "github>scoville/renovate-presets:elixir-dockerfile"
+  ],
+  "enabledManagers": ["asdf", "custom.regex"]
+}
+```
+
 ### Selectively enable managers (optional)
 
 Renovate enables most managers by default. You can enable experimental managers
@@ -63,13 +81,14 @@ or selectively enable the managers you need.
 
 ## Available presets
 
-| Preset name    | Description                        |
-| -------------- | ---------------------------------- |
-| base           | Global defaults for all ecosystems |
-| ci             | Preset for CI workflows            |
-| elixir-app     | Preset for Elixir applications     |
-| elixir-library | Preset for shared Elixir libraries |
-| terraform      | Preset for Terraform repositories  |
+| Preset name       | Description                               |
+| ----------------- | ----------------------------------------- |
+| base              | Global defaults for all ecosystems        |
+| ci                | Preset for CI workflows                   |
+| elixir-app        | Preset for Elixir applications            |
+| elixir-dockerfile | Elixir runtime versions in the Dockerfile |
+| elixir-library    | Preset for shared Elixir libraries        |
+| terraform         | Preset for Terraform repositories         |
 
 ## Adding and updating presets
 
